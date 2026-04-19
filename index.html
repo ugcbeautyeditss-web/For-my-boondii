@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ff0000; /* Vibrant Red Background */
+            --container-bg: #ffffff;
+            --accent-pink: #d63384;
+            --container-text: #333333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            text-align: center;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 6px solid #ffd1d1;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-family: 'Fredoka One', cursive; color: var(--accent-pink); font-size: 2.2rem; margin-bottom: 15px; }
+        p { font-size: 1.2rem; color: var(--container-text); line-height: 1.4; }
+
+        .main-img {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid var(--accent-pink);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .btn-yes { background-color: var(--accent-pink); color: white; }
+        .btn-yes:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4); }
+
+        .btn-no { background-color: #eeeeee; color: #777; }
+
+        .emoji-large { font-size: 2rem; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="page1" class="page active">
+        <img src="https://i.imgur.com/RaoDGPg.jpeg" alt="Photo 1" class="main-img">
+        <h1>HEY FATHU!! ❤️</h1>
+        <p>I made something special for you...HOPE U LIKE IT BBG😉<br>Want to see? 👀</p>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(2)">YES! 🥰</button>
+            <button class="btn-no" onclick="alert('Wrong answer! Try again 😉')">No</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <img src="https://i.imgur.com/cFicUSU.jpeg" alt="Photo 2" class="main-img">
+        <h1>Looking sharp! 🥵</h1>
+        <p>You're always my favorite view.I love you noor</p>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(3)">Next 🔥</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <img src="https://i.imgur.com/PGYAakP.jpeg" alt="Photo 3" class="main-img">
+        <h1>Just wow... 💓</h1>
+        <p>Keep scrolling for the best part! ✨</p>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(4)">Click me! 💋</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <img src="https://i.imgur.com/gWSQxZF.jpeg" alt="Photo 4" class="main-img">
+        <h1>Almost there noor! 🤟</h1>
+        <p>Ready for the final surprise bbg? 😍</p>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(5)">Show me! 💖</button>
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <img src="https://i.imgur.com/C7D15CN.jpeg" alt="Final Photo" class="main-img" style="max-height: 350px;">
+        <h1>FOR MY BIGGEST FAN GIRL! 🥳</h1>
+        <p>You + Me = Forever. I love you!Beeghe honth tere🫦noor❤️🥰🥵</p>
+        <span class="emoji-large">💝🌹🧿</span>
+    </div>
+</div>
+
+<script>
+    function nextPage(pageNumber) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+        const targetPage = document.getElementById('page' + pageNumber);
+        if (targetPage) {
+            targetPage.classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
